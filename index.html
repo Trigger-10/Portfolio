@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="theme-color" content="#0b0f0e">
+<meta name="description" content="Personal portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f0e;--card:#131a18;--line:#26352f;--ink:#f1f7f4;--mute:#b4c4be;--brand:#2fcfa6;--brand2:#1fae88;--on:#04120d;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:Syne,Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.eyebrow{color:var(--brand);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin:0 0 10px}
+h2{font-size:clamp(1.9rem,6vw,3rem);margin-bottom:26px}
+p{margin:0 0 14px;color:var(--mute)}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(11,15,14,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:Syne,sans-serif;font-weight:800;font-size:1.1rem}.brand span{color:var(--brand)}
+nav{display:flex;gap:6px}nav a{padding:8px 14px;border-radius:999px;color:var(--mute);font-weight:500;font-size:.95rem}nav a:hover,nav a.on{color:var(--on);background:var(--brand)}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:12px;font-size:1.3rem;cursor:pointer}
+@media(max-width:760px){#burger{display:block}
+ nav{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-top:8px}
+ nav.open{display:flex}nav a{padding:12px 14px;border-radius:10px;font-size:1rem}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;text-align:center;padding:96px 0 56px}
+.avatar{position:relative;width:200px;height:240px;margin:0 auto 26px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;border:3px solid var(--brand);padding:6px;background:radial-gradient(circle at 30% 20%,#173a30,#0b0f0e)}
+.avatar img,.avatar .ini{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.avatar .ini{display:grid;place-items:center;font-family:Syne,sans-serif;font-weight:800;font-size:3.4rem;color:var(--brand)}
+.avail{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.82rem;font-style:normal;font-weight:600}
+.avail::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-right:7px}
+.pill{display:inline-block;border:1px solid var(--brand);color:var(--brand);border-radius:999px;padding:5px 16px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:22px 0 16px}
+h1{font-size:clamp(2.4rem,10vw,5rem);font-weight:800}h1 span{color:var(--brand);display:block}
+.roles{color:var(--ink);font-weight:500;margin:16px 0 8px}.roles i{color:var(--brand);font-style:normal;margin:0 8px}
+.lead{max-width:560px;margin:0 auto 26px;font-size:1.08rem}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:600;margin:4px}
+.btn:hover{border-color:var(--brand)}.btn.pri{background:var(--brand);color:var(--on);border-color:var(--brand)}.btn.pri:hover{background:var(--brand2)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.edu{margin:24px 0 18px}.edu b{display:block;font-size:1.05rem}.edu span{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.proj{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#0f5f4b,#2fcfa6);display:grid;place-items:center;font-family:Syne,sans-serif;font-weight:800;font-size:2.4rem;color:var(--on)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pb{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}.pb small{color:var(--brand);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pb h3{font-size:1.4rem}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.8rem;color:var(--mute)}
+.acts{margin-top:auto}.acts .btn{padding:9px 18px;margin:0 8px 0 0;font-size:.92rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.skills h3{font-size:1.1rem;margin-bottom:14px}.skills .tags{margin:0}.skills .tag{font-size:.95rem;padding:7px 15px;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mute);font-size:.9rem}
+/* hero motion: gentle, short, and calm */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-8px) rotate(-1.4deg)}70%{transform:translateY(-4px) rotate(1.4deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes ring{0%{transform:scale(.97);opacity:.55}100%{transform:scale(1.14);opacity:0}}
+@keyframes glow{0%,100%{text-shadow:0 0 10px rgba(47,207,166,.35)}50%{text-shadow:0 0 26px rgba(47,207,166,.85),0 0 60px rgba(47,207,166,.35)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,207,166,.6)}100%{box-shadow:0 0 0 8px rgba(47,207,166,0)}}
+.avatar{animation:pop .8s cubic-bezier(.2,.7,.2,1) both,floaty 6s ease-in-out .8s infinite}
+.avatar:hover{animation:wiggle .5s ease-in-out}
+.avatar::before{content:"";position:absolute;inset:-12px;border-radius:inherit;border:2px solid var(--brand);animation:ring 3.2s ease-out infinite;pointer-events:none}
+.avail::before{animation:ping 1.8s ease-out infinite}
+h1 span{animation:glow 3.5s ease-in-out infinite}
+.hero .pill,.hero h1,.hero .roles,.hero .lead,.hero .btn{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .pill{animation-delay:.2s}.hero h1{animation-delay:.3s}.hero .roles{animation-delay:.4s}.hero .lead{animation-delay:.5s}.hero .btn{animation-delay:.6s}
+.btn{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}
+.btn.pri{box-shadow:0 8px 24px -8px rgba(47,207,166,.6)}
+.proj{transition:transform .3s,border-color .3s,box-shadow .3s}.proj:hover{transform:translateY(-6px);border-color:var(--brand);box-shadow:0 16px 36px -16px rgba(47,207,166,.55)}
+/* contact buttons with logos */
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ct{--c:var(--brand);display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.ct:hover,.ct:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 12px 30px -12px var(--c);outline:none}
+.ci{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);transition:transform .25s}
+.ct:hover .ci{transform:scale(1.08) rotate(-4deg)}
+.ci svg{width:26px;height:26px;fill:currentColor}
+.ctx{display:flex;flex-direction:column;min-width:0;line-height:1.35}.ctx b{font-weight:600}.ctx small{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{margin-left:auto;color:var(--mute);font-size:1.1rem;transition:transform .25s,color .25s}.ct:hover .go{color:var(--c);transform:translate(3px,-3px)}
+.ct.whatsapp{--c:#25d366}.ct.linkedin{--c:#4aa3ff}.ct.github{--c:#e6edf3}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#home" id="brand"></a>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section id="home" class="hero"><div class="wrap">
+ <div class="avatar"><img id="photo" alt="" hidden><div class="ini" id="ini"></div><i class="avail" id="avail" hidden>Available for work</i></div>
+ <span class="pill" id="pill"></span>
+ <h1 id="hname"></h1><p class="roles" id="roles"></p><p class="lead" id="lead"></p>
+ <a class="btn pri" href="#projects">View my work</a><a class="btn" href="#contact">Let’s talk</a>
+</div></section>
+<section id="about"><div class="wrap rv"><p class="eyebrow">About me</p><h2>Design. Build. <span style="color:var(--brand)">Make it matter.</span></h2>
+ <div id="aboutText"></div><div class="card edu" id="edu"></div><a class="btn" id="cv" hidden>⬇ Download CV</a></div></section>
+<section id="projects"><div class="wrap rv"><p class="eyebrow">Portfolio</p><h2>Things I’ve built</h2><div class="chips" id="filters"></div><div class="grid" id="grid"></div></div></section>
+<section id="skills"><div class="wrap rv"><p class="eyebrow">Capabilities</p><h2>My skills</h2><div class="skills" id="skillGrid"></div></div></section>
+<section id="contact"><div class="wrap rv"><p class="eyebrow">Contact</p><h2>Let’s build something</h2><p id="cText">Have a project or an opportunity in mind? Pick whichever way suits you.</p><div class="contacts" id="links"></div></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script src="data.js"></script>
+<script>
+const D=window.PORTFOLIO||{},$=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safe=u=>/^(https?:|mailto:|tel:|#|\.?\/|[\w\-.]+\.(pdf|png|jpe?g|webp)$)/i.test(u||"");
+const real=u=>u&&safe(u)&&!/YOUR/i.test(u);
+const name=D.name||"Your Name",first=name.split(" ")[0];
+document.title=name+" — Portfolio";
+$("brand").innerHTML=esc(first)+"<span>.</span>";
+$("ini").textContent=name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+if(D.photo){const im=$("photo");im.onload=()=>{im.hidden=false;$("ini").hidden=true};im.src=D.photo;im.alt=name}
+$("avail").hidden=!D.availableForWork;
+$("pill").textContent=(D.availableForWork?"Open to work — ":"")+(D.city||"");$("pill").hidden=!D.city;
+$("hname").innerHTML="Hi, I’m <span>"+esc(name)+"</span>";
+$("roles").innerHTML=(D.roles||[]).map(esc).join("<i>·</i>");
+$("lead").textContent=D.summary||"";
+$("aboutText").innerHTML=(D.about||[]).map(t=>"<p>"+esc(t)+"</p>").join("");
+const e=D.education;$("edu").hidden=!e;if(e)$("edu").innerHTML="<b>"+esc(e.school)+"</b><span>"+esc(e.degree)+"</span><br><span>"+esc(e.note)+"</span>";
+if(real(D.cvUrl)){$("cv").hidden=false;$("cv").href=D.cvUrl;$("cv").setAttribute("download","")}
+
+/* projects */
+const P=D.projects||[],cats=[...new Set(P.map(p=>p.category).filter(Boolean))];let cat="All";
+function drawProjects(){
+  $("filters").hidden=cats.length<2;
+  $("filters").innerHTML=["All",...cats].map(c=>`<button class="chip${c===cat?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawProjects()});
+  $("grid").innerHTML=P.filter(p=>cat==="All"||p.category===cat).map(p=>`<article class="card proj"><div class="thumb">${real(p.image)?`<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">`:esc((p.title||"?")[0])}</div><div class="pb"><small>${esc(p.category)}</small><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="acts">${real(p.live)?`<a class="btn pri" href="${esc(p.live)}" target="_blank" rel="noopener">Live site ↗</a>`:""}${real(p.code)?`<a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>`:""}</div></div></article>`).join("")||'<p>No projects yet.</p>';
+}
+drawProjects();
+
+/* skills */
+$("skillGrid").innerHTML=(D.skills||[]).map(g=>`<div class="card"><h3>${esc(g.group)}</h3><div class="tags">${(g.items||[]).map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div></div>`).join("");
+
+/* contact: logo buttons with the link built in */
+const IC={
+ email:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
+ github:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+ linkedin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+};
+const C=D.contact||{},L=[],wa=String(C.whatsapp||"").replace(/\D/g,"");
+if(C.email)L.push(["email","Email",C.email,"mailto:"+C.email]);
+if(wa)L.push(["whatsapp","WhatsApp","Chat with me","https://wa.me/"+wa]);
+if(C.github)L.push(["github","GitHub","See my code",C.github]);
+if(C.linkedin)L.push(["linkedin","LinkedIn","Let’s connect",C.linkedin]);
+$("links").innerHTML=L.filter(l=>safe(l[3])).map(l=>`<a class="ct ${l[0]}" href="${esc(l[3])}"${l[0]==="email"?"":' target="_blank" rel="noopener"'} aria-label="${esc(l[1])}"><span class="ci">${IC[l[0]]}</span><span class="ctx"><b>${esc(l[1])}</b><small>${esc(l[2])}</small></span><span class="go" aria-hidden="true">↗</span></a>`).join("")||'<p>Add your contact links in <b>data.js</b> and the buttons will appear here.</p>';
+$("foot").textContent="© "+new Date().getFullYear()+" "+name+". Built with HTML, CSS and JavaScript.";
+
+/* menu + motion */
+const nav=$("nav"),bg=$("burger");
+const setMenu=o=>{nav.classList.toggle("open",o);bg.textContent=o?"✕":"☰";bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")};
+bg.onclick=()=>setMenu(!nav.classList.contains("open"));
+nav.querySelectorAll("a").forEach(a=>a.onclick=()=>setMenu(false));
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")setMenu(false)});
+const secs=[...document.querySelectorAll("main section")],links=[...nav.querySelectorAll("a")];
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in")}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+  const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(s=>so.observe(s));
+}else document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+</script>
+</body>
+</html>
